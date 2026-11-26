@@ -20,3 +20,25 @@ GROUP BY
     c.customer_id,
     c.customer_name
 ORDER BY total_spent DESC;
+
+-- 2. CUSTOMER PURCHASE FREQUENCY
+-- Business question:
+-- Which customers place orders most frequently?
+--
+-- Requirements:
+-- - Display the customer ID and customer name.
+-- - Count the number of orders placed by each customer.
+-- - Include customers who have never placed an order.
+-- - Sort by order count in descending order.
+
+SELECT
+    c.customer_id,
+    c.customer_name,
+    COUNT(o.order_id) AS total_orders
+FROM customers c
+LEFT JOIN orders o
+    ON c.customer_id = o.customer_id
+GROUP BY
+    c.customer_id,
+    c.customer_name
+ORDER BY total_orders DESC;
