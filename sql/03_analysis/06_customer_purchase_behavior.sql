@@ -42,3 +42,28 @@ GROUP BY
     c.customer_id,
     c.customer_name
 ORDER BY total_orders DESC;
+
+-- 3. AVERAGE CUSTOMER ORDER VALUE
+-- Business question:
+-- How much does each customer spend on average per order?
+--
+-- Requirements:
+-- - Display the customer ID and customer name.
+-- - Calculate the average recorded order amount per customer.
+-- - Count the number of orders placed.
+-- - Include customers who have never placed an order.
+-- - Sort by average order value in descending order.
+
+SELECT
+    c.customer_id,
+    c.customer_name,
+    COUNT(o.order_id) AS total_orders,
+    ROUND(AVG(o.total_amount), 2) AS avg_order_value
+FROM customers c
+LEFT JOIN orders o
+    ON c.customer_id = o.customer_id
+GROUP BY
+    c.customer_id,
+    c.customer_name
+ORDER BY avg_order_value DESC NULLS LAST;
+
