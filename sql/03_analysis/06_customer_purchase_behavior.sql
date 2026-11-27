@@ -67,3 +67,27 @@ GROUP BY
     c.customer_name
 ORDER BY avg_order_value DESC NULLS LAST;
 
+-- 4. TOP 10 CUSTOMERS BY TOTAL SPENDING
+-- Business question:
+-- Who are the 10 customers who have spent the most money?
+--
+-- Requirements:
+-- - Display the customer ID and customer name.
+-- - Calculate the total amount spent by each customer.
+-- - Count the number of orders placed.
+-- - Sort customers by total spending in descending order.
+-- - Display only the top 10 customers.
+
+SELECT
+    c.customer_id,
+    c.customer_name,
+    COUNT(o.order_id) AS total_orders,
+    SUM(o.total_amount) AS total_spent
+FROM customers c
+INNER JOIN orders o
+    ON c.customer_id = o.customer_id
+GROUP BY
+    c.customer_id,
+    c.customer_name
+ORDER BY total_spent DESC
+LIMIT 10;
