@@ -91,3 +91,32 @@ GROUP BY
     c.customer_name
 ORDER BY total_spent DESC
 LIMIT 10;
+
+-- 5. Customer Segmentation
+-- Classify customers based on their total spending.
+
+WITH costumer_spending AS (
+    SELECT
+        c.customer_id,
+        c.customer_name,
+        COALESCE(SUM(o.total_amount),0) AS total_spent
+    FROM customers c
+    LEFT JOIN orders o
+        ON c.customer_id = o.customer_id
+    GROUP BY
+        c.customer_id,
+        c.customer_name
+)
+
+SELECT 
+    customer_id,
+    customer_name,
+    total_spent,
+    CASE
+        WHEN total_spent >= 10000 THEN 'High VAlue'
+        WHEN total_spent >= 5000  THEN 'Medium Value'
+        ELSE 'No purchases'
+    END AS customer_segment
+FROM costumer_spending
+ORDER BY total_spent DESC;
+
